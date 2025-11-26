@@ -1,0 +1,27 @@
+package migrations
+
+import (
+	"github.com/jinzhu/gorm"
+	"github.com/unki/backend/models"
+)
+
+// Migrate 执行数据库迁移
+func Migrate(db *gorm.DB) error {
+	// 自动迁移数据库表
+	if err := db.AutoMigrate(&models.User{}, &models.Flashcard{}, &models.Review{}).Error; err != nil {
+		return err
+	}
+
+	// 设置外键约束
+	db.Model(&models.Flashcard{}).AddForeignKey("user_id", "users(id)", "CASCADE", "CASCADE")
+	db.Model(&models.Review{}).AddForeignKey("user_id", "users(id)", "CASCADE", "CASCADE")
+	db.Model(&models.Review{}).AddForeignKey("flashcard_id", "flashcards(id)", "CASCADE", "CASCADE")
+
+	// 创建默认索引
+	db.Model(&models.Flashcard{}).AddIndex("idx_user_id", "user_id")
+	db.Model(&models.Flashcard{}).AddIndex("idx_next_review", "next_review")
+	db.Model(&models.Review{}).AddIndex("idx_user_id", "user_id")
+	db.Model(&models.Review{}).AddIndex("idx_flashcard_id", "flashcard_id")
+
+	return nil
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@unki/frontend",
+  "version": "1.0.0",
+  "description": "Unki frontend with React and Taro",
+  "scripts": {
+    "dev": "taror dev",
+    "dev:h5": "taror dev:h5",
+    "dev:weapp": "taror dev:weapp",
+    "build": "taror build",
+    "build:h5": "taror build:h5",
+    "build:weapp": "taror build:weapp",
+    "test": "jest",
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "@tarojs/taro": "^3.6.0",
+    "@tarojs/components": "^3.6.0",
+    "@tarojs/runtime": "^3.6.0",
+    "@tarojs/shared": "^3.6.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "@tarojs/plugin-framework-react": "^3.6.0",
+    "react-refresh": "^0.14.0"
+  },
+  "devDependencies": {
+    "@tarojs/cli": "^3.6.0",
+    "@tarojs/taro-loader": "^3.6.0",
+    "@tarojs/webpack5-runner": "^3.6.0",
+    "babel-preset-taro": "^3.6.0",
+    "eslint": "^8.50.0",
+    "@typescript-eslint/parser": "^6.7.3",
+    "@typescript-eslint/eslint-plugin": "^6.7.3",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0",
+    "webpack": "^5.78.0",
+    "tailwindcss": "^3.3.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "jest": "^29.7.0",
+    "@types/react": "^18.0.0",
+    "@types/node": "^18.0.0"
+  }
+}

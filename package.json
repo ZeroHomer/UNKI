@@ -1,0 +1,22 @@
+{
+  "name": "unki",
+  "version": "1.0.0",
+  "description": "Unki - Anki-like memory card application with React/Taro frontend and Go backend",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd packages/frontend && npm run dev",
+    "dev:backend": "cd packages/backend && go run main.go",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd packages/frontend && npm run build",
+    "build:backend": "cd packages/backend && go build -o bin/server",
+    "migrate": "cd packages/backend && go run main.go migrate",
+    "test": "npm run test:frontend && npm run test:backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

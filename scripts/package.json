@@ -1,0 +1,16 @@
+{
+  "name": "@scripts/deploy",
+  "version": "1.0.0",
+  "description": "Deployment scripts for the project",
+  "scripts": {
+    "deploy": "node deploy/index.js",
+    "deploy:web": "node deploy/web.js",
+    "deploy:api": "node deploy/api.js",
+    "deploy:miniprogram": "node deploy/miniprogram.js"
+  },
+  "devDependencies": {
+    "@alicloud/fun": "^3.0.0",
+    "@alicloud/funcraft": "^3.6.0",
+    "shelljs": "^0.8.5"
+  }
+}
